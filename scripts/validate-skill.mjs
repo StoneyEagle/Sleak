@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const skill = readFileSync(new URL("../SKILL.md", import.meta.url), "utf8");
-const frontmatter = skill.match(/^---\n([\s\S]*?)\n---\n/);
+const frontmatter = skill.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
 
 assert(frontmatter, "SKILL.md must start with YAML frontmatter");
 assert.match(frontmatter[1], /^name:\s*sleak\s*$/m, "skill name must be sleak");
