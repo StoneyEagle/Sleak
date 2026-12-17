@@ -16,8 +16,11 @@
     />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="stylesheet" href="../assets/accessibility.css" />
+    <script src="../assets/site.js"></script>
   </head>
   <body>
+    <a class="skip-link" href="#top">Skip to content</a>
     <header>
       <div class="wrap nav">
         <a class="brand" href="../index.html#top"
@@ -83,7 +86,7 @@
         </nav>
       </div>
     </header>
-    <main id="top">
+    <main id="top" tabindex="-1">
       <section class="rule-hero">
         <div class="wrap">
           <a class="crumb" href="../index.html#rules">All rules</a>
@@ -281,6 +284,7 @@
                         type="checkbox"
                         id="uxz-box"
                         class="uxz-box"
+                        aria-label="Send me a weekly digest"
                       /><span class="uxz-text">Send me a weekly digest</span>
                     </div>
                     <div class="uxz-read" id="uxz-read">
@@ -681,7 +685,6 @@
         ><span class="tag">craft over defaults</span>
       </div>
     </footer>
-    <script src="../assets/site.js"></script>
     <script src="../assets/demos.js"></script>
   </body>
 </html>

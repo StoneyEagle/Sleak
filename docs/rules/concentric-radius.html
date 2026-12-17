@@ -16,8 +16,11 @@
     />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="stylesheet" href="../assets/accessibility.css" />
+    <script src="../assets/site.js"></script>
   </head>
   <body>
+    <a class="skip-link" href="#top">Skip to content</a>
     <header>
       <div class="wrap nav">
         <a class="brand" href="../index.html#top"
@@ -83,7 +86,7 @@
         </nav>
       </div>
     </header>
-    <main id="top">
+    <main id="top" tabindex="-1">
       <section class="rule-hero">
         <div class="wrap">
           <a class="crumb" href="../index.html#rules">All rules</a>
@@ -201,7 +204,8 @@ child  + padding = parent
                 </div>
                 <div class="demo-controls">
                   <div class="ctl">
-                    <label>Parent radius <output id="cc-ro"></output></label
+                    <label for="cc-r"
+                      >Parent radius <output id="cc-ro"></output></label
                     ><input
                       id="cc-r"
                       type="range"
@@ -211,7 +215,8 @@ child  + padding = parent
                     />
                   </div>
                   <div class="ctl">
-                    <label>Padding <output id="cc-po"></output></label
+                    <label for="cc-p"
+                      >Padding <output id="cc-po"></output></label
                     ><input
                       id="cc-p"
                       type="range"
@@ -623,7 +628,8 @@ child  + padding = parent
                 </div>
                 <div class="demo-controls">
                   <div class="ctl">
-                    <label>Corner radius R <output id="crt-ro"></output></label
+                    <label for="crt-r"
+                      >Corner radius R <output id="crt-ro"></output></label
                     ><input
                       id="crt-r"
                       type="range"
@@ -674,7 +680,6 @@ child  + padding = parent
         ><span class="tag">craft over defaults</span>
       </div>
     </footer>
-    <script src="../assets/site.js"></script>
     <script src="../assets/demos.js"></script>
   </body>
 </html>

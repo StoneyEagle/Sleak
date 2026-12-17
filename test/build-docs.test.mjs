@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -29,6 +30,27 @@ function page(overrides = {}) {
     ...overrides,
   };
 }
+
+test("demo range controls have associated visible labels", () => {
+  const demoDir = new URL("../docs/demos/", import.meta.url);
+  const demos = readdirSync(demoDir).filter((name) => name.endsWith(".html"));
+  let rangeCount = 0;
+  for (const name of demos) {
+    const html = readFileSync(new URL(name, demoDir), "utf8");
+    const labels = new Set(
+      [...html.matchAll(/<label\b[^>]*\bfor="([^"]+)"/g)].map(
+        (match) => match[1],
+      ),
+    );
+    for (const [tag] of html.matchAll(/<input\b[^>]*>/g)) {
+      if (!/\btype="range"/.test(tag)) continue;
+      const id = tag.match(/\bid="([^"]+)"/)?.[1];
+      assert.ok(id && labels.has(id), `${name}: range ${id ?? "(no id)"}`);
+      rangeCount++;
+    }
+  }
+  assert.ok(rangeCount > 0, "expected to find demo range controls");
+});
 
 test("renderReference preserves exact whitespace in the canonical button padding diagram", () => {
   const source = readFileSync(
@@ -253,6 +275,25 @@ test("landing and generated guide pages opt out of Dark Reader", async (context)
       html,
       /<head>[\s\S]*<meta name="darkreader-lock"\s*\/?>[\s\S]*<\/head>/,
     );
+  }
+});
+
+test("landing and generated guides provide a keyboard skip link", async (context) => {
+  const root = fixtureRoot(context);
+  writeFileSync(join(root, "references", "components.md"), "# Components\n");
+  await buildSite({ root, pagesConfig: [page()] });
+
+  const landing = readFileSync(
+    new URL("../docs/index.html", import.meta.url),
+    "utf8",
+  );
+  const guide = readFileSync(
+    join(root, "docs", "rules", "components.html"),
+    "utf8",
+  );
+  for (const html of [landing, guide]) {
+    assert.match(html, /<a class="skip-link" href="#top">Skip to content<\/a>/);
+    assert.match(html, /<main id="top" tabindex="-1">/);
   }
 });
 

@@ -10,6 +10,8 @@
       content="Fourteen core design rules and sixteen focused topic guides for intentional product UI."
     />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/accessibility.css" />
+    <script src="assets/site.js"></script>
     <style>
       :root {
         --accent-h: 340; /* raspberry, brand #f05 is hsl(340 100% 50%) */
@@ -799,6 +801,7 @@
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#top">Skip to content</a>
     <header>
       <div class="wrap nav">
         <a class="brand" href="#top"
@@ -868,7 +871,7 @@
       </div>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
       <section class="hero">
         <div class="wrap hero-grid">
           <div>
@@ -1426,33 +1429,6 @@
     </footer>
 
     <script>
-      // Smooth-scroll only for an actual in-page link click, never on load/reload with
-      // a #hash already in the URL (that used to animate via CSS scroll-behavior: smooth).
-      (function () {
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        document.addEventListener("click", function (e) {
-          var a = e.target.closest('a[href^="#"]');
-          if (!a) return;
-          var id = a.getAttribute("href").slice(1);
-          var el = id && document.getElementById(id);
-          if (!el) return;
-          e.preventDefault();
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-          history.pushState(null, "", "#" + id);
-        });
-      })();
-
-      // Theme toggle, persists to the [data-theme] attribute the artifact host respects
-      (function () {
-        var root = document.documentElement,
-          btn = document.getElementById("tt");
-        btn.addEventListener("click", function () {
-          var dark = matchMedia("(prefers-color-scheme: dark)").matches;
-          var cur =
-            root.getAttribute("data-theme") || (dark ? "dark" : "light");
-          root.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
-        });
-      })();
       // Copy install commands
       (function () {
         function confirmCopy(btn) {

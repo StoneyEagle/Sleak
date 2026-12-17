@@ -16,8 +16,11 @@
     />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="stylesheet" href="../assets/accessibility.css" />
+    <script src="../assets/site.js"></script>
   </head>
   <body>
+    <a class="skip-link" href="#top">Skip to content</a>
     <header>
       <div class="wrap nav">
         <a class="brand" href="../index.html#top"
@@ -83,7 +86,7 @@
         </nav>
       </div>
     </header>
-    <main id="top">
+    <main id="top" tabindex="-1">
       <section class="rule-hero">
         <div class="wrap">
           <a class="crumb" href="../index.html#rules">All rules</a>
@@ -192,7 +195,8 @@
                 </div>
                 <div class="demo-controls">
                   <div class="ctl">
-                    <label>--accent-h <output id="ds-ho"></output></label
+                    <label for="ds-hue"
+                      >--accent-h <output id="ds-ho"></output></label
                     ><input
                       id="ds-hue"
                       type="range"
@@ -202,7 +206,8 @@
                     />
                   </div>
                   <div class="ctl">
-                    <label>--radius <output id="ds-ro"></output></label
+                    <label for="ds-rad"
+                      >--radius <output id="ds-ro"></output></label
                     ><input
                       id="ds-rad"
                       type="range"
@@ -212,7 +217,8 @@
                     />
                   </div>
                   <div class="ctl">
-                    <label>--space <output id="ds-so"></output></label
+                    <label for="ds-space"
+                      >--space <output id="ds-so"></output></label
                     ><input
                       id="ds-space"
                       type="range"
@@ -491,7 +497,6 @@
         ><span class="tag">craft over defaults</span>
       </div>
     </footer>
-    <script src="../assets/site.js"></script>
     <script src="../assets/demos.js"></script>
   </body>
 </html>

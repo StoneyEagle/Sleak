@@ -16,8 +16,11 @@
     />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="stylesheet" href="../assets/accessibility.css" />
+    <script src="../assets/site.js"></script>
   </head>
   <body>
+    <a class="skip-link" href="#top">Skip to content</a>
     <header>
       <div class="wrap nav">
         <a class="brand" href="../index.html#top"
@@ -83,7 +86,7 @@
         </nav>
       </div>
     </header>
-    <main id="top">
+    <main id="top" tabindex="-1">
       <section class="rule-hero">
         <div class="wrap">
           <a class="crumb" href="../index.html#rules">All rules</a>
@@ -306,7 +309,8 @@
                 </div>
                 <div class="demo-controls">
                   <div class="ctl">
-                    <label>Background hue <output id="ctd-ho"></output></label
+                    <label for="ctd-hue"
+                      >Background hue <output id="ctd-ho"></output></label
                     ><input
                       id="ctd-hue"
                       type="range"
@@ -316,7 +320,7 @@
                     />
                   </div>
                   <div class="ctl">
-                    <label
+                    <label for="ctd-l"
                       >Background lightness <output id="ctd-lo"></output></label
                     ><input
                       id="ctd-l"
@@ -419,7 +423,8 @@ const ratio = (fg, bg) =&gt; {
                 </div>
                 <div class="demo-controls">
                   <div class="ctl">
-                    <label>Text lightness <output id="ct-lo"></output></label
+                    <label for="ct-l"
+                      >Text lightness <output id="ct-lo"></output></label
                     ><input
                       id="ct-l"
                       type="range"
@@ -879,7 +884,6 @@ const Lc = APCAcontrast(sRGBtoY([124,58,237]), sRGBtoY([255,255,255]));
         ><span class="tag">craft over defaults</span>
       </div>
     </footer>
-    <script src="../assets/site.js"></script>
     <script src="../assets/demos.js"></script>
   </body>
 </html>
