@@ -1,0 +1,33 @@
+<!--
+  Copyright (c) 2026 AAOA.
+  Licensed under the MIT License. See the repository LICENSE.
+-->
+<div class="demo" id="demo-contrast">
+  <div class="demo-inner">
+    <div class="demo-head">
+      <span class="lbl">Try it · WCAG AA, rendered on white</span
+      ><span class="live"></span>
+    </div>
+    <div class="demo-stage">
+      <div class="ct-card">
+        <p class="ct-sample" id="ct-sample">
+          The quick brown fox jumps over the lazy dog.
+        </p>
+      </div>
+    </div>
+    <div class="demo-controls">
+      <div class="ctl">
+        <label>Text lightness <output id="ct-lo"></output></label
+        ><input id="ct-l" type="range" min="0" max="100" value="60" />
+      </div>
+      <div class="ctl">
+        <div class="seg">
+          <button type="button" data-size="body" aria-pressed="true">
+            Body</button
+          ><button type="button" data-size="large">Large / bold</button>
+        </div>
+      </div>
+    </div>
+    <div class="demo-note" id="ct-note"></div>
+  </div>
+</div>

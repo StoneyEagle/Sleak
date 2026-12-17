@@ -24,3 +24,19 @@ implementation depth: Sleak owns *when not to* and *avoiding repetition*; they o
 - **grilling** (`mattpocock/skills`, `skills/productivity/grilling`), round-based interview
   mechanic that maps a decision into a tree and works its frontier one round at a time. Adapted
   as the brief step in [`principles.md`](principles.md#grill-the-brief-before-you-design).
+
+## Research sources and standards
+
+The focused references identify the primary sources used for their guidance. Consult the source
+and its scope before treating a design preference as a standard:
+
+- **W3C WCAG 2.2 and ARIA Authoring Practices**: [accessibility](accessibility.md),
+  [contrast](contrast.md), [controls](controls.md), [forms](forms.md), and
+  [responsive interaction](responsive-touch.md).
+- **GOV.UK Design System**: [forms](forms.md) and [search and tables](search-tables.md).
+- **Nielsen Norman Group**: [data states](data-states.md), [feedback](feedback-live.md),
+  [search and tables](search-tables.md), and [trust](trust.md).
+- **Microsoft Research**: [AI-assisted features](ai-features.md).
+- **EBU R 95**: [16:9 television safe areas](stream-overlays.md); do not assume the
+  same margins apply to every online player.
+- **web.dev**: [performance](performance.md).

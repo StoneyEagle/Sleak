@@ -226,7 +226,18 @@ reading, prefer a very dark grey (which also satisfies the accent-hue-black rule
 
 System-colour **text** needs ≥ 4.5:1; system-colour **icons/components** need ≥ 3:1.
 
+Use semantic tokens for their intended roles so themes can remap them safely.
+Keep status meanings consistent and pair color with a non-color cue. Color
+associations can differ by audience and culture; test the complete message.
+When an item is both selected and keyboard-focused, make both states clear.
+
 ## Light & dark mode: slide, don't invert
+
+Where a theme choice is offered, respect the user's system preference unless
+they choose an override, and persist that choice. Test the first paint, native controls and all
+supported themes; declare the supported `color-scheme` where appropriate.
+Check color-vision simulations and forced colors alongside real-user testing,
+not as a substitute for meaningful non-color cues.
 
 **Switching themes is not colour inversion.** Flipping every value (light ↔ dark) breaks
 hierarchy and produces harsh, muddy results. Instead, **slide each colour along its range**
@@ -308,6 +319,8 @@ ratio in dark).
 | Lock hue on tinted blacks/darks to accent | Mix warm `#1a1a1a` under cool blue brand |
 | Use `s: 0` for true achromatic black/white | Assume more brand color = stronger brand |
 | Check hue in HSL, OKLCH, or converted RGB | Eyeball hex without checking hue |
+| Pair status color with a label, icon or other cue | Convey meaning by color alone |
+| Respect the system theme until the user chooses an override | Reset a saved theme choice on every visit |
 
 ## Notes
 

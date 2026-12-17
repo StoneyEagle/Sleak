@@ -46,11 +46,15 @@ See [references/typography.md](references/typography.md).
 
 See [references/contrast.md](references/contrast.md). Check **both** methods, mathematical and perceptual.
 
-- [ ] Checked on the **rendered page** (screenshot + sampled pixels), not from CSS tokens, the cascade, specificity, and inheritance can override the intended color
-- [ ] Body text clears **WCAG 4.5:1** (large text / bold ≥ 3:1) against its real background
+- [ ] Checked on the **rendered page** using resolved foreground and background colors, not
+  intended tokens or anti-aliased text-edge pixels; cascade, opacity and context can change the result
+- [ ] Normal text clears **WCAG 4.5:1**; large text (at least 18pt, or 14pt bold,
+  or equivalent) clears **3:1**, against its real background and subject to applicable exceptions
 - [ ] APCA checked as a supplemental perceptual diagnostic (aim for Lc ≥75 body and ≥45 large/bold); investigate weak results even when WCAG passes
-- [ ] Meaningful non-text (icons, input borders, dividers, focus rings, chart marks) ≥ **3:1**
-- [ ] Focus indicator visible ≥ 3:1 against **both** the component and the page
+- [ ] Visual information needed to identify components, states, and graphics clears **3:1**
+  against relevant adjacent colors, subject to applicable exceptions
+- [ ] Focus indicator meets Sleak's stronger default of ≥ 3:1 against **both** the component
+  and the page; WCAG's applicable comparison depends on indicator placement
 - [ ] Contrast tested against the **resolved** background (tints, gradients, overlays, images at worst point)
 - [ ] Placeholder not used as the only label; low-contrast hint text has a real `<label>`
 - [ ] Hover, active, disabled, and **dark mode** states re-checked, not just the default
@@ -155,3 +159,28 @@ See [references/ux.md](references/ux.md).
 - [ ] Non-trivial code changes pass the relevant build/typecheck/tests and were viewed at desktop and mobile widths
 - [ ] No decorative change reduced clarity or accessibility
 - [ ] Result does not read as generic template UI
+
+## Task-specific checks
+
+Use the applicable reference rather than applying every item to every screen.
+
+- [ ] Data and forms: loading, errors, recovery, validation and preserved work
+  have been exercised ([data states](references/data-states.md),
+  [forms](references/forms.md), [controls](references/controls.md)).
+- [ ] Navigation, search and live updates preserve context and communicate
+  meaningful changes ([navigation](references/navigation.md),
+  [search and tables](references/search-tables.md),
+  [feedback](references/feedback-live.md)).
+- [ ] Localization, responsive input and accessibility have been checked for
+  the target audience and devices ([inclusion](references/inclusion-i18n.md),
+  [responsive](references/responsive-touch.md),
+  [accessibility](references/accessibility.md)).
+- [ ] Sensitive choices and AI-assisted actions are understandable and
+  controllable ([trust](references/trust.md), [AI features](references/ai-features.md)).
+- [ ] When applicable, charts have accessible alternatives, audio and haptics
+  are controllable, and overlays remain legible on the target player
+  ([visualization](references/data-visualization.md),
+  [sound](references/sound-haptics.md), [overlays](references/stream-overlays.md)).
+- [ ] Performance and first-use guidance have been tested for the actual task
+  ([performance](references/performance.md),
+  [onboarding](references/onboarding-settings.md), [cognition](references/cognition.md)).

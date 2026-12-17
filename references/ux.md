@@ -14,6 +14,9 @@ Design for every state and every input method, loading, empty, error, destructiv
 
 A view has more states than "populated."
 
+For loading, refresh, empty, partial, offline, and overflow decisions, use
+[data-states.md](data-states.md).
+
 - **Loading**: skeleton or spinner; don't jump from blank to full.
 - **Empty**: explain what goes here and offer the first action, not a bare "No data".
 - **Error**: say what failed and what to do; keep the user's input.
@@ -50,7 +53,8 @@ The whole control should be interactive, not just the glyph.
 
 - Input `font-size ≥ 16px` on mobile web (smaller triggers iOS auto-zoom on focus).
 - Correct `type`/`inputmode`/`autocomplete` so the right keyboard and autofill appear.
-- Validate on blur/submit, not on every keystroke; show errors inline next to the field.
+- Prefer validation on submit; use blur or earlier feedback when the task and user research
+  justify it. Avoid interrupting incomplete input, and show errors inline next to the field.
 - Support expected shortcuts (e.g. **Cmd/Ctrl+Enter** to submit a textarea).
 
 ### 6. Stable, predictable feedback
@@ -84,6 +88,9 @@ Every look, scroll, click, and decision is effort. Lower it:
 ## Forms
 Forms are where UX is won or lost. The concrete rules:
 
+For detailed input, validation, recovery and upload guidance, see
+[forms.md](forms.md).
+
 - **Single-column, stacked layout.** Multi-column forms break the reading flow and get
   mis-filled. One field per row.
 - **Minimise fields.** Every field is friction and drop-off. Don't ask for what you don't
@@ -108,7 +115,9 @@ Forms are where UX is won or lost. The concrete rules:
 
 ## Modals & overlays
 
-- **Always give an escape route:** a visible ✕, clear CTAs, and click-outside-to-dismiss.
+- **Always give an escape route:** provide a visible close or cancel control, clear CTAs, and
+  Escape handling. Outside-click dismissal is a default only when it will not silently discard
+  work; preserve the draft or ask before discarding it.
 - **Reserve modals for critical or timely interactions**, destructive confirmations, focused
   multi-step tasks. Overusing them breaks the app's flow and users stop reading them.
 - **Not every error needs a modal.** Inline messages/notifications are usually less disruptive;
@@ -148,6 +157,8 @@ Forms are where UX is won or lost. The concrete rules:
 | Use `<button>` / `<a>` / `<form>` | Wire behavior onto `div`s |
 | Keep input `font-size ≥ 16px` | Trigger focus-zoom on mobile |
 | Give feedback within ~100ms | Leave actions with no response |
+| Preserve drafts or confirm before dismissing a dialog | Silently discard work on an outside click |
+| Choose validation timing that fits the task | Show errors while someone is still composing an answer |
 
 ## Audit
 

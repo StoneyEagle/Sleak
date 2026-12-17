@@ -7,16 +7,19 @@ const cli = fileURLToPath(new URL("../bin/sleak.mjs", import.meta.url));
 
 test("prints focused install help", () => {
   const output = execFileSync(process.execPath, [cli, "--help"], {
-    encoding: "utf8"
+    encoding: "utf8",
   });
 
   assert.match(output, /sleak install --global --agent codex/);
-  assert.match(output, /Options after the command are passed to the skills CLI/);
+  assert.match(
+    output,
+    /Options after the command are passed to the skills CLI/,
+  );
 });
 
 test("rejects unknown commands", () => {
   const result = spawnSync(process.execPath, [cli, "unknown"], {
-    encoding: "utf8"
+    encoding: "utf8",
   });
 
   assert.equal(result.status, 1);

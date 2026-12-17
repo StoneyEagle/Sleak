@@ -78,9 +78,29 @@ Load this skill when:
 Load the smallest useful context. The three core principles above are always in scope; then
 choose references by the surface and request:
 
+For a focused task, use its specific row instead of automatically adding the
+broader product-UI row. Combine rows only when the request actually spans them.
+For interactive work, also read `accessibility`, regardless of the selected row.
+
 | Request | Read |
 |---|---|
 | Product UI, dashboard, settings, tool | `components`, `ux`, `design-systems`; add visual categories implicated by the screen |
+| Data loading, empty, error, partial or offline states | [data-states](references/data-states.md); add `accessibility` and `ux` as needed |
+| Forms, validation, sign-in or uploads | [forms](references/forms.md); add `accessibility` and `ux` as needed |
+| Buttons, dialogs, tabs, inline editing or clipboard | [controls](references/controls.md); add `components` for visual craft |
+| Search, filters, tables or bulk selection | [search-tables](references/search-tables.md); add `accessibility` and `data-states` as needed |
+| Navigation, wayfinding or workspace context | [navigation](references/navigation.md); add `accessibility` as needed |
+| Notifications, live updates or collaborative changes | [feedback-live](references/feedback-live.md); add `data-states` as needed |
+| Localization, right-to-left or inclusive design | [inclusion-i18n](references/inclusion-i18n.md); add `accessibility` as needed |
+| Responsive layouts, touch or gestures | [responsive-touch](references/responsive-touch.md); add `accessibility` as needed |
+| Consent, privacy, pricing or deceptive patterns | [trust](references/trust.md); add `forms` when choices use inputs |
+| AI-assisted suggestions or actions | [ai-features](references/ai-features.md); add `trust` and `feedback-live` as needed |
+| Audio cues or haptics | [sound-haptics](references/sound-haptics.md); add `accessibility` as needed |
+| Live stream overlays or alerts | [stream-overlays](references/stream-overlays.md); add `contrast`, `motion` and `sound-haptics` as needed |
+| Performance, responsiveness or loading stability | [performance](references/performance.md); add `data-states` as needed |
+| Dashboards, charts or data visualization | [data-visualization](references/data-visualization.md); add `contrast` and `accessibility` as needed |
+| Onboarding, settings or keyboard shortcuts | [onboarding-settings](references/onboarding-settings.md); add `navigation` as needed |
+| Cognitive load, mental models or interaction choices | [cognition](references/cognition.md); add `ux` as needed |
 | Marketing or landing page | `typography`, `layout-spacing`, `color`, `content-copy`, `motion` as needed |
 | Component-level change | Only the component's category plus `accessibility` when interactive |
 | Accessibility or interaction audit | `accessibility`, `contrast`, `ux`; add `components` for compound controls |
@@ -97,9 +117,9 @@ Follow this order. Do not skip the audit step.
 ```
 Task progress:
 - [ ] 1. Context, understand product, audience, and constraints
-- [ ] 2. Audit, scan against the checklist
+- [ ] 2. Audit, inspect relevant categories; use the full checklist for broad reviews
 - [ ] 3. Fix, apply targeted changes by category
-- [ ] 4. Verify, re-run checklist before shipping
+- [ ] 4. Verify, re-check the relevant items before shipping
 ```
 
 
@@ -175,7 +195,9 @@ Re-run the applicable audit items; for broad or pre-ship work, re-run the full
 - No category still has unresolved high-severity issues
 - Changes are consistent with project constraints
 - The result still reads clearly at a glance
-- **Render the actual output and look at it** (screenshot the built UI), don't sign off from source alone. Contrast especially must be checked on rendered pixels, not CSS tokens, the cascade can paint a color the token math never predicted (see [contrast.md](references/contrast.md)).
+- **Render the actual output and look at it**, don't sign off from source alone. For contrast,
+  inspect resolved foreground and background colors in context; the cascade can override intended
+  tokens. Don't measure anti-aliased text-edge pixels for WCAG (see [contrast.md](references/contrast.md)).
 
 For non-trivial UI, verify desktop and mobile widths, keyboard operation, every implemented
 theme, and loading/empty/error/populated states that are in scope. Run the repository's relevant
@@ -217,21 +239,9 @@ When reviewing or proposing changes, use:
 
 ## Additional resources
 
-- [checklist.md](checklist.md), pre-ship audit
-- [examples/before-after.md](examples/before-after.md), annotated comparisons
-- [examples/landing-before.html](examples/landing-before.html) + [landing-after.html](examples/landing-after.html), full-page visual demo (open in a browser; violations before, Sleak applied after)
-- [references/concentric-radius.md](references/concentric-radius.md), nested border radius (core)
-- [references/section-eyebrows.md](references/section-eyebrows.md), limit section kickers (core)
-- [references/color.md](references/color.md), intentional accent + accent-hue blacks (core)
-- [references/motion.md](references/motion.md), motion budget, vary animations
-- [references/content-copy.md](references/content-copy.md), action-first UI copy
-- [references/typography.md](references/typography.md), line length, numeric alignment, size by distance
-- [references/contrast.md](references/contrast.md), readability via WCAG (mathematical) + APCA (perceptual)
-- [references/layout-spacing.md](references/layout-spacing.md), spacing over dividers, stable scan rails
-- [references/components.md](references/components.md), clickable cards and interaction patterns
-- [references/accessibility.md](references/accessibility.md), names, focus, keyboard, targets, non-color cues (contrast lives in contrast.md)
-- [references/ux.md](references/ux.md), loading/empty/error states, destructive confirms, form and control mechanics
-- [references/design-systems.md](references/design-systems.md), tokens as single source of truth, lean scales, atomic composition, elevation
-- [references/principles.md](references/principles.md), the process layer, how to decide what to build (research, framing, low-fi iteration, feedback), upstream of the craft rules
-- [references/writing-docs.md](references/writing-docs.md), how Sleak's own docs are written (Diátaxis mode, sentence clarity), not a product-UI rule
-- [references/sources.md](references/sources.md), the reference library
+- [Annotated comparisons](examples/before-after.md) and the
+  [before](examples/landing-before.html) / [after](examples/landing-after.html) landing-page demo.
+- [Writing Sleak documentation](references/writing-docs.md) and
+  [sources](references/sources.md).
+
+Use the routing table and audit categories above to find the relevant references.

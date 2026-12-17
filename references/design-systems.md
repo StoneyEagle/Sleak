@@ -82,6 +82,11 @@ Depth comes from a **defined set of z-index + shadow steps**, not ad-hoc shadows
 component. Surfaces closer to the user sit higher on the scale, and, in dark mode, get
 *lighter* (see the elevation/luminance rule in [color.md](color.md#light--dark-mode-slide-dont-invert)).
 
+Use elevation deliberately rather than shadowing every group. Keep shadow
+direction and layering coherent, and ensure boundaries required to identify
+controls remain perceivable. An overflow indicator on a sticky surface can
+help when content passes behind it.
+
 ## Accessibility is built in, not bolted on
 
 Bake contrast, keyboard operability, labels, and alt text into the **shared components** so
@@ -111,6 +116,7 @@ Clear, predictable names for components, variants, and utilities. Namespace shar
 | Let elements flow; size by content | Pin fixed widths/heights everywhere |
 | Reuse native and existing primitives first | Rebuild keyboard/focus behavior in styled containers |
 | Bind reusable styles to semantic tokens | Scatter literals or create a parallel token language |
+| Use elevation when it communicates hierarchy | Give every group a decorative shadow |
 
 ## Notes
 

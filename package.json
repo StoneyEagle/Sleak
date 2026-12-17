@@ -16,6 +16,10 @@
     "examples/"
   ],
   "scripts": {
+    "build": "node scripts/build-docs.mjs",
+    "check:docs": "node scripts/build-docs.mjs --check",
+    "format": "prettier --write \"docs/**/*.html\" \"scripts/**/*.mjs\" \"test/**/*.mjs\"",
+    "format:check": "prettier --check \"docs/**/*.html\" \"scripts/**/*.mjs\" \"test/**/*.mjs\"",
     "test": "node --test",
     "prepublishOnly": "npm test && npm run validate:skill",
     "validate:skill": "node scripts/validate-skill.mjs"
@@ -51,6 +55,10 @@
     "example": "examples",
     "test": "test"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "markdown-it": "14.3.4",
+    "markdown-it-anchor": "9.2.0",
+    "prettier": "3.10.3"
+  },
   "author": ""
 }

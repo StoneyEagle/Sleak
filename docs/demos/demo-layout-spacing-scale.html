@@ -1,0 +1,45 @@
+<!--
+  Copyright (c) 2026 AAOA.
+  Licensed under the MIT License. See the repository LICENSE.
+-->
+<div class="demo" id="demo-layout-spacing-scale">
+  <div class="demo-inner">
+    <div class="demo-head">
+      <span class="lbl">Try it · Spacing snaps to base-4</span
+      ><span class="live"></span>
+    </div>
+    <div class="demo-stage">
+      <div class="lss">
+        <div class="lss-row" id="lss-row">
+          <div class="lss-item"></div>
+          <div class="lss-item"></div>
+          <div class="lss-item"></div>
+        </div>
+        <div class="lss-read" id="lss-read"></div>
+      </div>
+    </div>
+    <div class="demo-controls">
+      <div class="ctl">
+        <label>Gap <output id="lss-go"></output></label
+        ><input
+          id="lss-gap"
+          type="range"
+          min="4"
+          max="64"
+          step="1"
+          value="32"
+        />
+      </div>
+      <div class="ctl">
+        <div class="seg">
+          <button type="button" id="lss-snap" aria-pressed="true">
+            Snap on</button
+          ><button type="button" id="lss-free" aria-pressed="false">
+            Free value
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="demo-note" id="lss-note"></div>
+  </div>
+</div>

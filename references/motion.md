@@ -166,6 +166,22 @@ Ship with every animation:
 
 Reduced motion = **fewer and gentler**, not necessarily zero.
 
+Avoid flashes; the precise WCAG 2.2 SC 2.3.1 test includes a threshold
+alternative as well as a limit on flashes in any one-second period. For
+automatically moving or updating content, check the timing, presentation and
+essential-content conditions in SC 2.2.2 before deciding whether pause, stop,
+hide or frequency controls are required. Respect reduced-motion preferences
+for scroll-linked effects and preserve normal user control of scrolling.
+
+Profile complex animation instead of assuming opacity is always cheap. Drive
+scripted motion by elapsed time rather than frame count. A brief delay can
+prevent incidental hover previews, while basic control feedback stays prompt.
+When animation is warranted, consider distance, size and frequency when
+choosing duration. Exits can be shorter than entrances; a curved path can suit
+some spatial transitions, but neither is a requirement to add motion.
+See [NN/g's animation guidance](https://www.nngroup.com/articles/animation-duration/)
+and [Material's duration guidance](https://m1.material.io/motion/duration-easing.html).
+
 ## Connect & stage state changes
 
 Motion's core job is to **supply context**, fill the gap between an action and its result so a
@@ -230,6 +246,8 @@ restraint gate, apply them only *after* an animation has earned its place:
 | Transitions for interactive state | Keyframes on toasts/toggles |
 | `prefers-reduced-motion` + static fallback cues | Motion as the only feedback |
 | Load an external motion skill (see [sources.md](sources.md#external-craft-skills)) for build/review depth | Hand-roll animation without a gate |
+| Avoid flashes and apply the actual WCAG threshold when assessing them | Describe every flash as an automatic WCAG failure |
+| Respect reduced motion and provide applicable pause controls | Force people to watch nonessential moving content |
 
 ## Further reading
 

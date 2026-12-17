@@ -96,6 +96,16 @@ safe (hard on the work, easy on the people).
 Put it in front of **real users** sooner than is comfortable. Each round removes a guess.
 Early-and-often beats one big test at the end, when it's too late (and too expensive) to change.
 
+For important journeys, record the question and the observed task outcome.
+Where useful, compare task success, time, errors and satisfaction before and
+after a change. Log recurring confusion and friction, investigate the cause,
+and retest the revised flow. Choose participant numbers and methods for the
+research question rather than treating a small-sample rule as a guarantee.
+
+Review realistic long, missing and extreme data, supported themes and enlarged
+text on the rendered result. Track unresolved UX debt with impact and evidence;
+revisit it using research, support feedback and relevant analytics.
+
 ## Work laterally, break the black box
 
 Design is a team sport. Involve **engineering and stakeholders early**, a design-engineering
@@ -121,6 +131,8 @@ follow the craft rules.
 | Share early; critique against goals | Hide work until it looks finished |
 | Test with real users, early and often | Save all testing for the end |
 | Involve engineering/stakeholders early | Toss a finished design over the wall |
+| Observe task outcomes and retest recurring friction | Treat a fixed participant count as a guarantee |
+| Track UX debt with evidence and impact | Let repeated usability problems disappear into a backlog |
 
 ## Notes
 

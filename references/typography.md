@@ -155,6 +155,15 @@ otherwise. Example, 16px base × **1.250**: `16 → 20 → 25 → 31 → 39` (bo
   heading and turns illegible at body size. Reserve thin for display; keep body regular/medium.
 - Prefer familiar system fonts when brand allows, they're instantly legible and free of
   font-loading cost. Define sizes and weights once as [tokens](design-systems.md).
+- Use emphasis sparingly so it remains meaningful. Check tight leading on
+  wrapped text and leave room for user text-spacing overrides. Let headings
+  wrap rather than truncating important meaning to force one line.
+- Align mixed-size text on a shared baseline when that fits the composition.
+  Keep link styling recognizable; avoid making non-links look interactive.
+- For short headings, balanced wrapping can improve appearance when supported,
+  but check translations and narrow widths instead of forcing a line count.
+- Choose [hyphenation](https://practicaltypography.com/hyphenation.html) for the language and measure: it can help narrow or
+  justified text, but can make short headings awkward. Verify actual wrapping.
 
 ## Alignment & spacing details
 - **Left-align** long body text (English reads L→R in an F-pattern). Centre only short
@@ -234,6 +243,8 @@ typeface and hierarchy remain intact. Pair this with the shared layout rails in
 | Larger type for TV / far viewing | Desktop sizes on a 2 m display |
 | `rem` + user scaling | Fixed px that breaks zoom |
 | End-align quantities with tabular figures | Center or proportionally space values users compare |
+| Let meaningful headings wrap and test translations | Truncate important words to force one line |
+| Leave room for user text-spacing overrides | Clip text when line or letter spacing increases |
 
 ## Notes
 

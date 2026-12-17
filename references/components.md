@@ -123,6 +123,8 @@ For each content card with a "View / Open / Read" pattern:
 | Card-level hover and focus | Button-only hover in a large tile |
 | Separate controls for secondary actions | Nested `<button>` inside `<a>` |
 | `sr-only` link text when heading isn't enough | Empty or "Click here" link names |
+| Choose an image crop that preserves the subject and handles failure | Assume every user image has the same shape |
+| Make ambiguous icons understandable with labels | Expect an unfamiliar icon to explain itself |
 
 ## Notes
 
@@ -194,6 +196,22 @@ Store these as shared assets/[tokens](design-systems.md) so every product draws 
 Depth/elevation (shadows, z-index) should likewise come from a standardized scale, not per-icon
 one-offs, see [design-systems.md](design-systems.md).
 
+Use a visible label when an icon's meaning may be unclear; icon-only controls
+still need accessible names. Check asymmetric glyphs optically, not just by
+their bounding box. For large decorative graphics, use an asset designed for
+that size instead of enlarging a tiny glyph with an unsuitable stroke.
+
+## Images and materials
+
+Choose images that serve the content and fit the product's visual direction.
+Provide suitable source resolution for the rendered size and device density.
+Test user-supplied images with wide, tall and small examples; preserve important
+content when choosing crops and provide a failure fallback.
+
+Check text over images and translucent surfaces against the real, changing
+background. Add a backing surface or scrim where needed; apply the relevant
+contrast rules and exceptions in [contrast.md](contrast.md).
+
 ### Alignment & control states
 
 - **Left-align buttons** in forms and dialogs (stack them on multi-step flows). They stay on the
@@ -226,13 +244,21 @@ The two horizontal sides of a button are usually **not** equal:
 So the **icon-side padding is about half the text-side padding**. Text wants a larger end inset to breathe; an icon already framed by a square of space does not.
 
 ```
- leading icon + text                     text + trailing icon
-┌─────────────────────────┐             ┌─────────────────────────┐
-│ ▢   Label            │             │            Label   ▢ │
-│ p  gap      2p       │             │ 2p       gap      p  │
-└─────────────────────────┘             └─────────────────────────┘
-   p  = vertical padding (icon's square: p on top, bottom, outer side)
-   2p = text-side padding  →  icon side is half the text side
+leading icon + text
++------------------------+
+| p  []  Label        2p |
++------------------------+
+
+text + trailing icon
++------------------------+
+| 2p        Label  []  p |
++------------------------+
+
+p  = vertical padding:
+     the icon's square on top,
+     bottom, and outer side
+2p = text-side padding:
+     twice the icon side
 ```
 
 ### Icon-only
@@ -240,9 +266,9 @@ So the **icon-side padding is about half the text-side padding**. Text wants a l
 Equal padding on all four sides → a square (or circular) button. Same square rule applied to every edge.
 
 ```
-┌──────┐
-│  ▢  │   padding = p on every side
-└──────┘
++------+
+|  []  |   padding = p on every side
++------+
 ```
 
 ### Text-only

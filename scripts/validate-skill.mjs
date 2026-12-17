@@ -6,7 +6,15 @@ const frontmatter = skill.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
 
 assert(frontmatter, "SKILL.md must start with YAML frontmatter");
 assert.match(frontmatter[1], /^name:\s*sleak\s*$/m, "skill name must be sleak");
-assert.match(frontmatter[1], /^description:\s*>-/m, "skill description is required");
-assert.match(skill, /\[checklist\]\(checklist\.md\)/, "SKILL.md must link to checklist.md");
+assert.match(
+  frontmatter[1],
+  /^description:\s*>-/m,
+  "skill description is required",
+);
+assert.match(
+  skill,
+  /\[checklist\]\(checklist\.md\)/,
+  "SKILL.md must link to checklist.md",
+);
 
 console.log("Sleak skill bundle is valid.");

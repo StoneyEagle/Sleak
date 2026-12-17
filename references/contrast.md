@@ -13,7 +13,7 @@ This pairs with [color.md](color.md) (retinting hue to the accent should not low
 | Method | What it is | Catches |
 |--------|-----------|---------|
 | **Mathematical (WCAG 2.x)** | Luminance-ratio, `(L1 + 0.05) / (L2 + 0.05)`. The compliance floor. | Objective, legally referenced pass/fail; required for a11y conformance |
-| **Perceptual (APCA)** | Lightness-contrast (Lc) from WCAG 3 draft; accounts for **polarity**, font size, and weight | Readability the ratio misses, dark mode, thin fonts, mid-tones, light-on-dark |
+| **Perceptual (APCA)** | A candidate contrast method using lightness-contrast (Lc), polarity, and guidance for font size and weight | A supplemental way to investigate readability in dark mode, thin fonts, mid-tones, and light-on-dark |
 
 **Rule:** WCAG AA is the conformance gate. APCA is a supplemental perceptual diagnostic, not a
 second compliance standard. They disagree often enough that checking both improves judgment:
@@ -26,7 +26,7 @@ Use WCAG for the compliance gate and APCA to tune legibility. When they conflict
 AA, inspect the rendered context, and treat a weak APCA result as evidence to investigate rather
 than an automatic compliance failure.
 
-## Check the rendered pixels, not the tokens (mandatory)
+## Check the rendered context, not just tokens (mandatory)
 
 **Computing contrast from CSS variables or the palette table is not a contrast check.** It tells you what a pair *should* be, not what the browser actually paints. The number that matters is the **rendered foreground on the rendered background**, after the cascade, inheritance, specificity, opacity, gradients, and overlays have all resolved.
 
@@ -40,8 +40,12 @@ A pair verified in the abstract can still fail on screen when:
 ### The rule
 
 1. **Render the page** (real browser, the actual viewport and theme). Never sign off on contrast from CSS reading alone.
-2. **Screenshot it**, then sample the **actual pixel colors** of the foreground and the background directly behind it (devtools eyedropper, a color picker on the screenshot, or devtools' built-in contrast readout).
-3. **Run WCAG + APCA on those sampled pixels**, not on the token definitions.
+2. **Inspect the resolved colors** in the browser, including effective opacity and the actual
+   background behind the content. Use screenshots to find problematic contexts, not to measure
+   anti-aliased text edges.
+3. **Run WCAG + APCA on the resolved foreground and background colors**, not just the intended
+   token definitions. WCAG evaluates text using colors from the user agent or source, not
+   anti-aliased pixels; if text is thin, inspect its rendered legibility as an additional check.
 4. Do this for every state and theme (hover, focus, disabled, dark mode) and for text over gradients/images at the worst point.
 
 If you claimed a pair passes but never rendered it, you have not checked contrast, you have checked intent. Look at it.
@@ -50,35 +54,42 @@ If you claimed a pair passes but never rendered it, you have not checked contras
 
 | Content | Min ratio |
 |---------|-----------|
-| Body / normal text (< 18.66px bold or < 24px) | **4.5 : 1** |
-| Large text (≥ 24px, or ≥ 18.66px bold) | **3 : 1** |
-| Non-text: UI component boundaries, icons, form borders, focus indicators, graph/chart marks | **3 : 1** |
+| Normal text (below the large-text definition) | **4.5 : 1** |
+| Large text (at least 18pt, or 14pt bold, or equivalent) | **3 : 1** |
+| Non-text: visual information needed to identify components, states, and meaningful graphics | **3 : 1** against relevant adjacent colors; exceptions apply |
 | AAA body / AAA large | 7 : 1 / 4.5 : 1 |
 
 Measured between the foreground and the **actual** background it sits on (including tints, gradients test the worst point, and any overlay).
+The text criterion excludes certain incidental text and logotypes; the non-text criterion
+also has exceptions, including inactive controls. Check the linked criteria instead of treating
+these thresholds as applying to every visible element. Do not round a failing value up to the
+threshold.
 
 ```js
 // WCAG relative luminance + ratio
-const lin = c => { c /= 255; return c <= 0.03928 ? c/12.92 : ((c+0.055)/1.055)**2.4; };
+const lin = c => { c /= 255; return c <= 0.04045 ? c/12.92 : ((c+0.055)/1.055)**2.4; };
 const L = ([r,g,b]) => 0.2126*lin(r) + 0.7152*lin(g) + 0.0722*lin(b);
 const ratio = (fg, bg) => {
   const a = L(fg), b = L(bg);
   return (Math.max(a,b) + 0.05) / (Math.min(a,b) + 0.05);
-}; // e.g. ratio([255,255,255],[124,58,237]) → 4.5+ passes AA large
+}; // e.g. ratio([255,255,255],[124,58,237]) → approximately 5.70
 ```
 
 ## Perceptual thresholds (APCA, Lc)
 
 APCA returns a signed **Lc** value; use its absolute magnitude. Direction matters, computing dark-on-light vs light-on-dark are not symmetric, so run it in the actual polarity.
 
-| Lc (abs) | Cleared for |
+These are heuristic starting points, not WCAG conformance thresholds; check the
+method's current guidance and the rendered result for the actual text.
+
+| Lc (abs) | Indicative use |
 |----------|-------------|
 | **90** | Preferred for body text; required for thin (≤ 300) or very small text |
 | **75** | Minimum for normal body text (~16px / 400) |
 | **60** | Larger or medium-weight content text (~24px/400, ~16px/600) |
 | **45** | Large / bold headlines (~36px+, or 24px bold) |
 | **30** | Non-text elements, large UI, incidental/placeholder, disabled boundary |
-| **15** | Absolute floor for _any_ discernible difference; below this is invisible |
+| **15** | Very low contrast; do not rely on it for essential information |
 
 Compute with the reference algorithm (`apca-w3` / `apcach`), not by hand:
 
@@ -90,13 +101,18 @@ const Lc = APCAcontrast(sRGBtoY([124,58,237]), sRGBtoY([255,255,255]));
 
 ## Non-text elements
 
-Readability isn't only text. Require **≥ 3:1 WCAG (≈ Lc 30+ APCA)** against adjacent color for:
+Readability isn't only text. Apply **≥ 3:1 WCAG** to visual information required to identify
+the following, against relevant adjacent colors and subject to the criterion's exceptions.
+An APCA target is a separate diagnostic, not an equivalent conversion:
 
 - Icons and glyphs that carry meaning (not purely decorative)
 - Input borders, card outlines, and dividers that must be seen to parse layout
-- **Focus indicators**, the ring must clear 3:1 against both the component and the page
+- **Focus indicators**, Sleak's stricter house default is 3:1 against both the component and the
+  page. WCAG 1.4.11 instead applies 3:1 to the relevant adjacent colors, depending on where the
+  indicator is drawn; WCAG 2.4.13 (AAA) compares the same pixels focused and unfocused.
 - Toggle/checkbox/radio boundaries in every state
-- Chart/graph series, bars, lines, and their gridlines (see [dataviz] if present)
+- Chart/graph series, bars, lines, and gridlines when needed to understand the
+  graphic (see [data visualization](data-visualization.md))
 - Selected / active states that rely on color alone
 
 Purely decorative shapes with no informational role are exempt, but confirm they're truly decorative.
@@ -105,23 +121,27 @@ Purely decorative shapes with no informational role are exempt, but confirm they
 
 | State | Requirement |
 |-------|-------------|
-| **Placeholder text** | Often too light; still needs ≥ 4.5:1 if it conveys the only label. Don't use placeholder as the label. |
+| **Placeholder text** | Often too light; apply the normal text-contrast requirements and their exceptions even when a separate label exists. Don't use placeholder as the label. |
 | **Disabled** | WCAG exempts disabled controls, but keep them **perceivable** (Lc 15–30) so users see they exist |
 | **Hover / active** | Re-check, hover often lightens the surface and drops text contrast |
 | **On gradients / images** | Test the **lightest and darkest** point under the text; add a scrim if either fails |
 | **Accent text on tint** | Accent-colored text on an `--accent-soft` tint frequently fails; use full-strength text color instead |
-| **Dark mode** | Recompute; a pair that passes in light mode is a different ratio inverted |
+| **Dark mode** | Recompute from the actual dark-theme colors; swapping the same two colors leaves the WCAG ratio unchanged |
 
 ## Workflow
 
-1. **Render and screenshot first.** Open the built page in a real browser; sample the **actual painted** foreground/background pixels (see "Check the rendered pixels" above). Token math alone is not a check.
+1. **Render and inspect first.** Open the built page in a real browser; obtain the resolved
+   foreground and background colors (see "Check the rendered context" above). Token math alone
+   is not a check.
 2. **List real pairs.** For each text and meaningful non-text element, note foreground + the exact background behind it (resolve tints, overlays, gradients to concrete colors).
 3. **Run WCAG ratio.** Fail AA → **High**, fix before ship.
 4. **Run APCA.** Below the role's Lc target → inspect readability even if WCAG passed; adjust
    lightness, size, or weight when the rendered result confirms a problem.
 5. **Fix by lightness, not hue.** Adjust `L` (lightness) to gain contrast; keep hue aligned to accent (see [color.md](color.md)). Don't desaturate to a clashing gray.
 6. **Re-check every state and both themes.** Hover, disabled, focus, dark mode.
-7. **Prefer size/weight when a brand color can't move.** Larger or heavier text lowers the required ratio and Lc.
+7. **Consider size and weight when a brand color can't move.** WCAG's 3:1 text
+   threshold applies only when text meets its large-text definition; APCA's
+   diagnostic guidance also considers size and weight.
 
 ## Audit
 
@@ -158,9 +178,20 @@ Purely decorative shapes with no informational role are exempt, but confirm they
 | Give focus rings and borders their own 3:1 | Rely on a faint 1px line no one can see |
 | Re-check hover, disabled, focus, dark mode | Check the default state only |
 | Bump size/weight when a brand color is fixed | Force an unreadable brand color at 12px |
+| Calculate WCAG contrast from resolved colors in context | Sample anti-aliased text edges as the conformance color |
+| Distinguish Sleak's stricter focus default from WCAG's criteria | Present a house preference as a universal AA requirement |
 
 ## Notes
 
 - **Tooling:** WCAG ratio, any contrast checker or the snippet above. APCA, `apca-w3` / `apcach`, or the online APCA calculator. Automate in CI where possible.
-- **WCAG 2 vs 3:** WCAG 2.x (ratio) is the current conformance standard; APCA is the WCAG 3 draft direction. Report against 2.x for compliance, use APCA to catch real-world readability gaps.
+- **WCAG 2 vs 3:** WCAG 2.x (ratio) is the current conformance standard.
+  The WCAG 3 working draft has not selected its contrast algorithm. APCA is a
+  candidate method, not a finalized WCAG 3 requirement.
 - **Color-blindness:** contrast ≠ color independence. Don't encode meaning by hue alone; pair with text, icon, or shape.
+- **Theme and forced colors:** check supported themes, increased-contrast
+  settings and forced-colors mode. Ensure focus, selection and boundaries
+  remain distinguishable without relying on background fills or shadows.
+- **Sources:** [WCAG contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html),
+  [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+  and [focus appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html);
+  [WCAG 3 working draft](https://www.w3.org/TR/wcag-3.0/).

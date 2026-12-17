@@ -102,6 +102,20 @@ first. Build hierarchy with **size, weight, contrast, colour, and spacing** (plu
 stands out *is* your hierarchy, if the wrong things pop, or everything reads equally loud, it's
 off. A fast, tool-free audit at any fidelity.
 
+Choose heading semantics for the document outline independently of visual
+size. Adjust emphasis by role, including size, weight, contrast and isolation;
+do not lower contrast below accessible levels. Make the thing people scan for
+easy to find, whether that is a value or its label. Keep labels when they are
+needed for understanding or accessible operation.
+
+Use realistic content and test the rendered task with people: a polished
+appearance does not prove usability. Express personality without hiding the
+primary task; delight should complement a reliable, usable flow.
+Important content can be overlooked when it resembles an advertisement or
+appears beside one. Test whether people notice it in its actual context; do
+not assume particular dimensions or page regions always cause
+[banner blindness](https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/).
+
 ## Grouping related elements
 Structure comes from **grouping**, not from boxing everything. Four ways to signal that
 elements are related, from strongest to most subtle:
@@ -121,6 +135,18 @@ things, drop the box, it simplifies the design without losing the grouping.
 
 **Form fields:** keep each **label close to its field** (and closer to its own field than to
 the next), so it's unambiguous which label belongs to which input, and the eye focuses once.
+
+Give headings a closer relationship to the content they introduce than to the
+preceding section. Use consistent spacing rhythm and adjust intentionally for
+content and optical balance. At narrower sizes, adapt the layout and spacing
+using the existing scale while preserving readable content, target sizes and
+user zoom.
+
+Size columns and media for their content and available space rather than
+forcing equal fractions. Use the project's grid and a small set of useful media
+ratios when they help consistency; allow content to grow and avoid cropping
+essential information. Indentation or a connector can show relationships
+without adding unnecessary containers.
 
 ## Keep repeated content on stable rails
 
@@ -192,6 +218,8 @@ to find the next title, value, status, or action, the set has lost its scan path
 | Let card gaps and backgrounds define groups | Grid of boxes + full-width rules |
 | Match divider inset to text alignment | Bleed dividers through rounded parents |
 | Keep equivalent content on shared rails | Let wrapping move every field below it |
+| Keep headings visually close to the content they introduce | Space a heading equally between two unrelated sections |
+| Test realistic content and responsive layouts | Assume a polished mockup proves the task is usable |
 
 ## Notes
 

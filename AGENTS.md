@@ -12,8 +12,8 @@ clear primary action, read and follow the guide before making changes:
 - Run [`checklist.md`](checklist.md) as a pre-ship audit.
 - Open the relevant file in [`references/`](references/) for full rules, CSS, and audits.
 
-Read these on demand rather than inlining them, pull in only the reference for the category
-you're working on.
+Read these on demand rather than inlining them. Use the task routes in `SKILL.md` to select
+the relevant references, and reserve the full checklist for broad or pre-ship audits.
 
 ## Core rules (check first)
 

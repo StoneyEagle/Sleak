@@ -139,6 +139,10 @@ mechanics Sleak keeps:
 - **Descriptive link/action text.** The text must make sense read **out of context** (screen
   readers announce it alone, and eyes scan links). "View pricing", never "Read more" / "Click
   here". This is also an [accessibility.md](accessibility.md) rule.
+- **Unexpected new tabs.** Prefer giving people control over opening a new tab. If normal
+  activation opens one, warn visually and in accessible text; W3C describes this as an
+  [advisory technique](https://www.w3.org/WAI/WCAG22/Techniques/general/G201), not a
+  standalone WCAG requirement.
 - **Drop full stops** on short, standalone lines (labels, single-sentence helper text, list
   items). Keep them in multi-sentence body copy.
 - **Parallel elements, parallel length.** Keep copy roughly the same length across items that
@@ -148,6 +152,18 @@ mechanics Sleak keeps:
   difference itself carries meaning. Write `4.5 kg` and `8.0 kg`, not `4.5kg` and `8 kilograms`.
 - **Break long content** with descriptive sub-headings and bullets; front-load each with the
   key word (inverted pyramid, most important first).
+
+Use the audience's vocabulary consistently and explain unfamiliar terms and
+acronyms. Prefer plain, literal language and adjust tone to the situation:
+errors should be helpful, while financial and security consequences need
+particular precision. Use input-neutral instructions such as "select" when
+they work for the interaction.
+
+Explain important numbers and long or complex content in words when that helps
+the audience. Format dates, money and numbers for the locale rather than
+assuming English punctuation or currency placement; see
+[inclusion-i18n.md](inclusion-i18n.md). Proofread and check links before
+publishing, using automated checks where practical.
 
 ## Voice: distinctive beats bland
 Concise and clear is the floor, not the ceiling. In marketing and personality-bearing copy,
@@ -191,6 +207,9 @@ love it. Keep it within brand, never at the expense of clarity on functional/cri
 | Match existing brand voice | Default SaaS landing-page tone |
 | Preserve legal and a11y requirements | Compress away required warnings |
 | Format peer values consistently | Mix units, date styles, or precision in one set |
+| Use the audience's vocabulary and explain unfamiliar terms | Make jargon and unexplained acronyms do the work |
+| Localize dates, money and numbers for the reader | Assume English punctuation or currency placement |
+| Indicate when normal activation opens a new tab | Surprise people with an unexplained new window |
 
 ## When to break the rules
 
