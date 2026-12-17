@@ -235,6 +235,27 @@ test("buildSite fails explicitly when a canonical source is missing", async (con
   );
 });
 
+test("landing and generated guide pages opt out of Dark Reader", async (context) => {
+  const root = fixtureRoot(context);
+  writeFileSync(join(root, "references", "components.md"), "# Components\n");
+  await buildSite({ root, pagesConfig: [page()] });
+
+  const landing = readFileSync(
+    new URL("../docs/index.html", import.meta.url),
+    "utf8",
+  );
+  const guide = readFileSync(
+    join(root, "docs", "rules", "components.html"),
+    "utf8",
+  );
+  for (const html of [landing, guide]) {
+    assert.match(
+      html,
+      /<head>[\s\S]*<meta name="darkreader-lock"\s*\/?>[\s\S]*<\/head>/,
+    );
+  }
+});
+
 test("buildSite writes repeatable output and check mode detects drift without writing", async (context) => {
   const root = fixtureRoot(context);
   const sourcePath = join(root, "references", "components.md");
